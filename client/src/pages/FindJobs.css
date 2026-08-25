@@ -1,0 +1,48 @@
+.jobs-page { padding: 32px 0 64px; max-width: 640px; margin: 0 auto; }
+.jobs-page h1 { font-size: 22px; font-weight: 800; margin-bottom: 16px; }
+
+.jobs-search {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  margin-bottom: 16px;
+}
+
+.jobs-search input {
+  flex: 1;
+  border: none;
+  padding: 8px 10px;
+  font-size: 14px;
+}
+.jobs-search input:focus { outline: none; }
+
+.jobs-filters { display: flex; gap: 8px; margin-bottom: 16px; }
+
+.filter-pill {
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: white;
+}
+
+.filter-pill.active {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+
+.jobs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+
+@media (max-width: 600px) {
+  .jobs-page { padding: 24px 16px 48px; width: 100%; }
+  .jobs-filters { flex-wrap: wrap; }
+  .jobs-filters > * { flex: 1 1 140px; min-width: 0; }
+}

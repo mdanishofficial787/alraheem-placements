@@ -1,0 +1,81 @@
+
+.navbar {
+  background: rgba(255,255,255,.96);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(12px);
+}
+
+.navbar-inner {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  position: relative;
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.navbar-logo-img {
+  height: 52px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 28px);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+  flex: 1;
+  justify-content: center;
+}
+.navbar-links a { transition: color .15s ease; white-space: nowrap; }
+.navbar-links a.active, .navbar-links a:hover { color: var(--blue); }
+.navbar-actions { display: flex; align-items: center; gap: 10px; }
+.menu-toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--border); border-radius: 9px; background: var(--white); padding: 9px; }
+.menu-toggle span { display: block; height: 2px; margin: 4px 0; background: var(--navy); border-radius: 2px; }
+
+@media (max-width: 1050px) {
+  .navbar-links { gap: 14px; font-size: 13px; }
+  .navbar-actions .btn { padding-inline: 12px; }
+}
+
+@media (max-width: 900px) {
+  .navbar-inner { min-height: 60px; }
+  .navbar-actions { display: none; }
+  .menu-toggle { display: block; flex-shrink: 0; }
+  .navbar-links {
+    display: none;
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    top: calc(100% + 8px);
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 8px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 18px 40px rgba(16,24,40,.12);
+  }
+  .navbar-links.mobile-open { display: flex; }
+  .navbar-links a { padding: 13px 12px; border-radius: 8px; }
+  .navbar-links a:hover, .navbar-links a.active { background: #f4f7ff; }
+}
+
+@media (max-width: 520px) {
+  .navbar-logo-img { height: 42px; }
+  .container { padding-left: 16px; padding-right: 16px; }
+}
